@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-nhtsa-complaints"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "NHTSA vehicle complaints subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-nhtsa-complaints"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "nhtsa.complaint/list",
+  "nhtsa.complaint/get",
+  "nhtsa.complaint/schema",
+  "health/check",
+]
+subject_kinds = ["nhtsa.complaint"]
+
+[[env]]
+key = "NHTSA_COMPLAINTS_API_URL"
+description = "Optional NHTSA API base URL. Defaults to https://api.nhtsa.gov."
+required = false
+
+[[env]]
+key = "NHTSA_COMPLAINTS_MAKE"
+description = "Optional vehicle make. Defaults to Honda."
+required = false
+
+[[env]]
+key = "NHTSA_COMPLAINTS_MODEL"
+description = "Optional vehicle model. Defaults to Accord."
+required = false
+
+[[env]]
+key = "NHTSA_COMPLAINTS_MODEL_YEAR"
+description = "Optional vehicle model year. Defaults to 2020."
+required = false
+
+[[env]]
+key = "NHTSA_COMPLAINTS_ODI_NUMBER"
+description = "Optional ODI complaint number filter. When set, list uses the ODI lookup endpoint."
+required = false
+
+[[env]]
+key = "NHTSA_COMPLAINTS_LOCAL_QUERY"
+description = "Optional local text query applied to complaint rows after fetch."
+required = false
+
+[[env]]
+key = "NHTSA_COMPLAINTS_LIMIT"
+description = "Optional maximum complaint row count from 1 to 100. Defaults to 20."
+required = false
